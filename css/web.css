@@ -1,0 +1,633 @@
+/*
+============================================================================
+PROJECTE: atzar (Step Quiz, vanilla JS)
+FITXER: css/web.css
+ROL: El que és només del Laboratori d'atzar: gràfics i taules que comparteixen els
+     experiments i, després, un bloc per a cada un.
+DEPENDÈNCIES: css/tokens.css i css/base.css (es carreguen abans).
+============================================================================
+*/
+
+/* ── Portada ───────────────────────────────────────────────────────────── */
+.targes {
+    display: grid;
+    gap: 10px;
+}
+.targa {
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    border: 1px solid var(--vora);
+    border-radius: var(--radi);
+    background: var(--panell);
+    text-align: left;
+    cursor: pointer;
+}
+.targa span {
+    grid-column: 1;
+    color: var(--text-suau);
+    font-size: 0.94em;
+}
+.targa small {
+    grid-column: 2;
+    grid-row: 1;
+    color: var(--primari-fosc);
+}
+
+/* ── Gràfic ────────────────────────────────────────────────────────────── */
+.grafic {
+    max-width: 560px;
+}
+.dibuixa {
+    touch-action: none;
+    cursor: crosshair;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.barra {
+    fill: var(--blau-clar);
+    stroke: var(--blau-fosc);
+    stroke-width: 1;
+}
+.barra.prediccio {
+    fill: var(--taronja-clar);
+    stroke: var(--taronja-fosc);
+}
+.contorn {
+    fill: none;
+    stroke: var(--taronja);
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+.amb-teoria .contorn {
+    stroke: var(--text);
+    stroke-width: 2.5;
+}
+.eix {
+    stroke: var(--gris);
+    stroke-width: 1.5;
+}
+.guia {
+    stroke: var(--t-buit);
+    stroke-width: 1;
+}
+.guia-num {
+    fill: var(--text-suau);
+    font-size: 10px;
+}
+.num {
+    fill: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+}
+.zona {
+    fill: transparent;
+}
+.columna:focus {
+    outline: none;
+}
+.columna:focus-visible .zona {
+    stroke: var(--focus);
+    stroke-width: 2;
+}
+.llegenda {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 7px;
+    font-size: 0.86em;
+    color: var(--text-suau);
+}
+.mostra {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: var(--blau-clar);
+    border: 1px solid var(--blau-fosc);
+}
+.mostra.ratlla {
+    height: 0;
+    margin-left: 10px;
+    border: 0;
+    border-top: 3px solid var(--taronja);
+    border-radius: 0;
+}
+.mostra.teo {
+    border-top-color: var(--text);
+}
+.total {
+    margin: 0 0 8px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1em;
+}
+.mes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 0 0 12px;
+}
+
+/* ── Recompte ──────────────────────────────────────────────────────────── */
+.sumes {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px 6px;
+    margin: 0 0 12px;
+}
+.suma {
+    display: grid;
+    gap: 4px;
+    text-align: center;
+    font-weight: 700;
+}
+.suma button {
+    min-height: 48px;
+    border: 1px solid var(--primari);
+    border-radius: 8px;
+    background: var(--primari-clar);
+    color: var(--primari-fosc);
+    font-weight: 700;
+    font-size: 1.15em;
+    cursor: pointer;
+}
+.suma .camp {
+    width: 100%;
+    min-height: 40px;
+    padding: 2px;
+    font-size: 1em;
+}
+.daus {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    font-weight: 600;
+}
+.daus:empty {
+    display: none;
+}
+.cara {
+    fill: var(--blau);
+}
+.dau.taronja .cara {
+    fill: var(--taronja);
+}
+.pic {
+    fill: #fff;
+}
+
+/* ── La taula de 36 casos ──────────────────────────────────────────────── */
+.casos {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto 12px;
+    border-collapse: separate;
+    border-spacing: 4px;
+    table-layout: fixed;
+}
+.casos td,
+.casos th {
+    padding: 0;
+    text-align: center;
+}
+.casos th {
+    border-radius: 8px;
+    color: var(--panell);
+    background: var(--blau);
+}
+.casos th.taronja {
+    background: var(--taronja-fosc);
+    height: 34px;
+}
+.casos button {
+    width: 100%;
+    height: 42px;
+    border: 1px solid var(--vora);
+    border-radius: 8px;
+    background: var(--panell);
+    font-weight: 600;
+    cursor: pointer;
+}
+.casos button[aria-pressed='true'] {
+    background: var(--primari);
+    border-color: var(--primari);
+}
+.casos.plena button {
+    cursor: default;
+}
+
+/* ── Preguntes ─────────────────────────────────────────────────────────── */
+.pregunta {
+    margin: 6px 0 8px;
+    font-weight: 600;
+}
+.opcions {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 12px;
+}
+.opcio {
+    min-height: 48px;
+    padding: 9px 13px;
+    border: 2px solid var(--vora);
+    border-radius: var(--radi);
+    background: var(--panell);
+    text-align: left;
+    cursor: pointer;
+}
+.opcio.be {
+    border-color: var(--be);
+    background: var(--be-fons);
+    color: var(--be);
+}
+.opcio.mal {
+    border-color: var(--error);
+    border-style: dashed;
+}
+.opcio.triada {
+    border-color: var(--primari);
+    background: var(--primari-clar);
+}
+.petit {
+    font-size: 0.88em;
+    color: var(--text-suau);
+}
+.petit:empty {
+    display: none;
+}
+.unitat {
+    font-weight: 600;
+}
+.unitat:empty {
+    display: none;
+}
+.surt {
+    min-height: 1.45em;
+    margin-top: 10px;
+    text-align: center;
+    font-weight: 600;
+}
+.bloc {
+    margin-bottom: 12px;
+}
+.boto + .boto,
+.boto + .total {
+    margin-top: 8px;
+}
+.dos .boto + .boto,
+.mes .boto + .boto,
+.tres .boto + .boto {
+    margin-top: 0;
+}
+.num.petita {
+    font-size: 11.5px;
+    font-weight: 500;
+}
+.valor {
+    fill: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ── Qui fa trampa? ────────────────────────────────────────────────────── */
+.serie {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 3px;
+    max-width: 380px;
+    margin: 0 auto 8px;
+}
+.serie span {
+    height: 28px;
+    border: 1.5px solid var(--vora);
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.95em;
+}
+.serie .cara {
+    background: var(--gris-clar);
+    border-color: var(--gris-clar);
+    color: #1e293b;
+}
+.serie .creu {
+    background: var(--panell);
+}
+.serie .buida {
+    border-style: dashed;
+    border-color: var(--vora-panell);
+    color: var(--text-suau);
+}
+.serie .ratxa {
+    outline: 3px solid var(--taronja);
+    outline-offset: -1px;
+}
+.serie.curta {
+    max-width: 220px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 16px;
+}
+.serie.curta span {
+    height: 38px;
+}
+.moneda {
+    margin-bottom: 4px;
+}
+.moneda .boto {
+    min-height: 56px;
+    background: var(--panell);
+    color: var(--text);
+    border: 2px solid var(--gris);
+    font-size: 1.1em;
+}
+.moneda .boto.cara {
+    background: var(--gris-clar);
+    color: #1e293b;
+}
+.una-serie h3 {
+    margin: 10px 0 6px;
+    text-align: center;
+}
+
+/* ── Els daus que es guanyen en cercle ─────────────────────────────────── */
+.tres-daus {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 0 0 12px;
+}
+.un-dau {
+    padding: 8px 4px 10px;
+    border: 2px solid var(--c);
+    border-radius: var(--radi);
+    background: var(--panell);
+    text-align: center;
+}
+button.un-dau {
+    cursor: pointer;
+}
+.un-dau b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 1.2em;
+}
+.un-dau .cares {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+.un-dau i {
+    width: 26px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: var(--c);
+    color: var(--panell);
+    font-style: normal;
+    font-weight: 700;
+}
+.un-dau[aria-pressed='true'] {
+    outline: 3px solid var(--c);
+    outline-offset: 2px;
+}
+.dA {
+    --c: var(--blau);
+}
+.dB {
+    --c: var(--taronja-fosc);
+}
+.dC {
+    --c: var(--lila);
+}
+.duels {
+    width: 100%;
+    margin: 0 0 12px;
+    border-collapse: collapse;
+}
+.duels th,
+.duels td {
+    padding: 8px 4px;
+    border-bottom: 1px solid var(--vora-panell);
+    text-align: left;
+    font-weight: 600;
+}
+.duels td {
+    text-align: right;
+}
+.duels td b {
+    color: var(--c);
+}
+.casos.nou {
+    max-width: 300px;
+}
+.casos.nou th {
+    height: 40px;
+    background: var(--c);
+}
+.casos.nou small {
+    font-weight: 500;
+    opacity: 0.85;
+}
+.casos.nou button {
+    height: 52px;
+    font-size: 1.1em;
+    font-weight: 700;
+}
+.casos.nou button[aria-pressed='true'] {
+    background: var(--c);
+    border-color: var(--c);
+    color: var(--panell);
+}
+.tA button {
+    --c: var(--blau);
+}
+.tB button {
+    --c: var(--taronja-fosc);
+}
+.tC button {
+    --c: var(--lila);
+}
+@media (prefers-color-scheme: dark) {
+    .dB,
+    .tB button {
+        --c: var(--taronja);
+    }
+}
+
+/* ── La ruleta ─────────────────────────────────────────────────────────── */
+.numeros {
+    display: grid;
+    gap: 8px;
+    max-width: 380px;
+    margin: 0 auto 14px;
+}
+.grup {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 4px;
+}
+.num-r {
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    border: 1.5px solid transparent;
+    color: #ffffff;
+    font-size: 0.86em;
+    font-weight: 600;
+}
+.num-r.vermell {
+    background: #b91c1c;
+}
+.num-r.negre {
+    background: #1f2937;
+    border-color: var(--gris);
+}
+.num-r.zero {
+    background: var(--panell);
+    border-color: var(--text);
+    color: var(--text);
+}
+.fetes {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    max-width: 380px;
+    margin: 0 auto 8px;
+}
+.total.gros {
+    font-size: 1.5em;
+}
+.punt {
+    fill: var(--gris);
+}
+.punt.guanya {
+    fill: var(--blau);
+}
+.punt.perd {
+    fill: var(--taronja);
+}
+.marca {
+    stroke: var(--text);
+    stroke-width: 1.6;
+}
+.marca.tu {
+    stroke: var(--lila);
+    stroke-dasharray: 5 4;
+}
+.text-marca {
+    fill: var(--text);
+    font-size: 11.5px;
+    font-weight: 700;
+}
+.text-marca.tu {
+    fill: var(--lila);
+}
+
+/* ── El test mèdic ─────────────────────────────────────────────────────── */
+.gent {
+    max-width: 440px;
+}
+.pers {
+    fill: var(--gris-clar);
+}
+.pers.vp,
+.pers.fn,
+.pers.malalt {
+    fill: var(--taronja);
+}
+.pers.fp {
+    fill: var(--blau);
+}
+.clau {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 8px;
+    white-space: nowrap;
+}
+.mostra-p {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gris-clar);
+}
+.mostra-p.vp {
+    width: 13px;
+    height: 13px;
+    background: var(--taronja);
+}
+.mostra-p.fn {
+    background: var(--taronja);
+}
+.mostra-p.fp {
+    width: 13px;
+    height: 13px;
+    background: var(--blau);
+}
+.tres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 0 0 12px;
+}
+.tres .boto {
+    padding: 9px 2px;
+    font-size: 0.92em;
+    white-space: nowrap;
+}
+.provats {
+    width: 100%;
+    margin: 0 0 14px;
+    border-collapse: collapse;
+    text-align: center;
+}
+.provats th,
+.provats td {
+    height: 38px;
+    padding: 5px 6px;
+    border-bottom: 1px solid var(--vora-panell);
+}
+.provats th {
+    color: var(--text-suau);
+    font-size: 0.84em;
+    line-height: 1.25;
+}
+.provats .ara td {
+    background: var(--primari-clar);
+    font-weight: 700;
+}
+.node {
+    fill: var(--panell);
+    stroke: var(--vora);
+    stroke-width: 1.5;
+}
+.node.malalt {
+    stroke: var(--taronja);
+}
+.node.sa {
+    stroke: var(--blau);
+}
+.node.ple {
+    stroke-width: 3;
+}
+.branca {
+    stroke: var(--gris);
+    stroke-width: 1.4;
+}
+
+/* ── Tornar a començar ─────────────────────────────────────────────────── */
+.peu-pas {
+    margin-top: 14px;
+    padding-top: 6px;
+    border-top: 1px solid var(--vora-panell);
+}
+.peu-pas .dos .boto {
+    margin-top: 0;
+}
